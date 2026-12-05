@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kur'an Widget</title>
+<style>
+  :root { --yesil:#0F3D2E; --koyu:#0B2E22; --altin:#C9A227; --krem:#F6EFDC; --soluk:#9FB8AC; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--yesil); color:var(--krem); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { background:var(--koyu); padding:14px 18px 12px; border-bottom:1px solid #C9A22755; display:flex; align-items:center; gap:10px; }
+  header h1 { margin:0; font-size:19px; color:var(--altin); letter-spacing:.3px; }
+  header small { color:var(--soluk); margin-left:auto; }
+  main { padding:14px 14px 40px; max-width:640px; margin:0 auto; }
+  .kart { background:#F6EFDC; color:#1F2A24; border-radius:18px; padding:16px 16px 12px; box-shadow:0 6px 20px #0005; border:1px solid #C9A22788; }
+  .kart .tip { color:#8A6A10; font-weight:700; font-size:13px; display:flex; justify-content:space-between; }
+  .ar { direction:rtl; text-align:center; font-size:23px; line-height:2; margin:8px 0 6px; font-family:"Noto Naskh Arabic","Amiri",serif; }
+  .tr { font-size:17px; text-align:center; margin:6px 0 10px; }
+  .ref { color:#8A6A10; font-size:13px; text-align:right; }
+  .dugmeler { display:flex; gap:8px; margin-top:12px; }
+  button { font:inherit; border:0; border-radius:12px; padding:11px 14px; cursor:pointer; }
+  .ana { background:var(--altin); color:#1F2A24; font-weight:700; flex:1; }
+  .ikincil { background:#ffffff1a; color:var(--krem); border:1px solid #C9A22766; }
+  h2 { color:var(--altin); font-size:15px; margin:24px 4px 8px; text-transform:uppercase; letter-spacing:.8px; }
+  .grup { background:#0B2E22; border-radius:16px; padding:6px 14px; border:1px solid #ffffff14; }
+  .satir { padding:12px 0; border-bottom:1px solid #ffffff12; }
+  .satir:last-child { border-bottom:0; }
+  .satir > b { display:block; margin-bottom:7px; font-weight:600; }
+  .not { color:var(--soluk); font-size:13px; margin-top:6px; }
+  .secenek { display:flex; flex-wrap:wrap; gap:6px; }
+  .secenek label { position:relative; }
+  .secenek input { position:absolute; opacity:0; }
+  .secenek span { display:inline-block; padding:7px 12px; border-radius:20px; border:1px solid #C9A22766; color:var(--krem); font-size:14px; }
+  .secenek input:checked + span { background:var(--altin); color:#1F2A24; font-weight:700; border-color:var(--altin); }
+  .anahtar { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .anahtar input { width:46px; height:26px; appearance:none; -webkit-appearance:none; background:#ffffff30; border-radius:14px; position:relative; flex:none; }
+  .anahtar input::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:.2s; }
+  .anahtar input:checked { background:var(--altin); }
+  .anahtar input:checked::after { left:23px; }
+  .uyari { background:#C9A22722; border:1px solid #C9A22788; border-radius:12px; padding:10px 12px; margin-top:8px; font-size:14px; }
+  .kaynak p { margin:6px 0; font-size:14px; }
+  a { color:var(--altin); }
+  details { margin-top:8px; }
+  summary { color:var(--soluk); font-size:13px; }
+  pre { white-space:pre-wrap; font-size:11px; color:var(--soluk); background:#00000033; padding:8px; border-radius:8px; }
+  .ipucu { font-size:14px; }
+  .ipucu ol { padding-left:20px; margin:6px 0; }
+</style>
+</head>
+<body>
+<header><h1>📖 Kur'an Widget</h1><small id="surum"></small></header>
+<main>
+  <div class="kart">
+    <div class="tip"><span id="tip">Kur'an-ı Kerim</span><span id="kisa"></span></div>
+    <div class="ar" id="ar"></div>
+    <div class="tr" id="tr">Yükleniyor…</div>
+    <div class="ref" id="ref"></div>
+  </div>
+  <div class="dugmeler">
+    <button class="ana" id="btnYeni">⟳ Yenisini göster</button>
+    <button class="ikincil" id="btnPaylas">Paylaş</button>
+  </div>
+
+  <h2>Ana ekran</h2>
+  <div class="grup">
+    <div class="satir">
+      <div id="widgetDurum" class="ipucu"></div>
+      <div class="dugmeler"><button class="ana" id="btnWidget">➕ Widget'ı ana ekrana ekle</button></div>
+      <div class="not" id="elleEkle" hidden>
+        Bu telefon otomatik eklemeyi desteklemiyor. Elle eklemek için:
+        <ol><li>Ana ekranda boş bir yere parmağını basılı tut.</li><li>"Widget'lar"a dokun.</li><li>Listeden <b>Kur'an Widget</b>'ı bulup ana ekrana sürükle.</li></ol>
+      </div>
+      <div class="not">Widget'ın köşesinden tutup büyütüp küçültebilirsin. Sağ üstteki ⟳ ile yenisine geçer, yazıya dokununca bu ekran açılır.</div>
+    </div>
+  </div>
+
+  <h2>Ne gösterilsin?</h2>
+  <div class="grup">
+    <div class="satir"><b>İçerik</b>
+      <div class="secenek" data-ayar="tur">
+        <label><input type="radio" name="tur" value="ayet"><span>Ayet</span></label>
+        <label><input type="radio" name="tur" value="hadis"><span>Hadis</span></label>
+        <label><input type="radio" name="tur" value="karisik"><span>Karışık</span></label>
+      </div>
+    </div>
+    <div class="satir" id="kaynakSatir"><b>Ayetler nereden seçilsin?</b>
+      <div class="secenek" data-ayar="kaynak">
+        <label><input type="radio" name="kaynak" value="secme"><span>Seçme ayetler</span></label>
+        <label><input type="radio" name="kaynak" value="tum"><span>Tüm Kur'an'dan rastgele</span></label>
+      </div>
+      <div class="not">Seçme ayetler: tek başına okununca anlamı açık olan öğüt, dua ve müjde ayetleri (135 bölüm). Tüm Kur'an'da bazı ayetler önceki ayetle birlikte okununca anlaşılır.</div>
+    </div>
+    <div class="satir anahtar"><b style="margin:0">Arapçasını da göster</b><input type="checkbox" id="arapca"></div>
+  </div>
+
+  <h2>Ne sıklıkla değişsin?</h2>
+  <div class="grup">
+    <div class="satir">
+      <div class="secenek" data-ayar="siklik">
+        <label><input type="radio" name="siklik" value="15"><span>15 dakika</span></label>
+        <label><input type="radio" name="siklik" value="30"><span>30 dakika</span></label>
+        <label><input type="radio" name="siklik" value="60"><span>1 saat</span></label>
+        <label><input type="radio" name="siklik" value="180"><span>3 saat</span></label>
+        <label><input type="radio" name="siklik" value="360"><span>6 saat</span></label>
+        <label><input type="radio" name="siklik" value="720"><span>12 saat</span></label>
+        <label><input type="radio" name="siklik" value="gun"><span>Her gün</span></label>
+        <label><input type="radio" name="siklik" value="acilis"><span>Ekranı her açışımda</span></label>
+        <label><input type="radio" name="siklik" value="elle"><span>Sadece ⟳'ye basınca</span></label>
+      </div>
+      <div class="not" id="siklikNot"></div>
+    </div>
+  </div>
+
+  <h2>Görünüm</h2>
+  <div class="grup">
+    <div class="satir"><b>Widget rengi</b>
+      <div class="secenek" data-ayar="tema">
+        <label><input type="radio" name="tema" value="koyu"><span>Koyu yeşil</span></label>
+        <label><input type="radio" name="tema" value="acik"><span>Açık krem</span></label>
+        <label><input type="radio" name="tema" value="seffaf"><span>Şeffaf</span></label>
+      </div>
+    </div>
+    <div class="satir">
+      <div class="anahtar"><b style="margin:0">Kilit ekranında da göster</b><input type="checkbox" id="kilit"></div>
+      <div class="not">Android, kilit ekranına widget koymaya izin vermiyor; bunun yerine ayet sessiz bir bildirim olarak kilit ekranında görünür (ses ve titreşim yok).</div>
+      <div class="uyari" id="izinUyari" hidden>Bildirim izni kapalı. <button class="ikincil" id="btnIzin" style="padding:6px 10px;margin-left:6px">İzin ver</button></div>
+    </div>
+  </div>
+
+  <h2>Kaynaklar</h2>
+  <div class="grup kaynak" id="kaynaklar"></div>
+  <p class="not" style="text-align:center;margin-top:18px">Reklam yok, ücret yok, internet gerekmez. Bütün metinler telefonun içinde.</p>
+</main>
+<script>
+(function () {
+  var A = window.Android;
+  var $ = function (id) { return document.getElementById(id); };
+  var simdi = null;
+
+  function goster(o) {
+    if (!o) return;
+    simdi = o;
+    var hadis = o.tip === 'hadis';
+    $('tip').textContent = hadis ? 'Hadis-i Şerif' : "Kur'an-ı Kerim";
+    $('kisa').textContent = hadis ? '' : o.kisa;
+    $('ar').textContent = o.ar || '';
+    $('ar').hidden = !o.ar || !$('arapca').checked;
+    $('tr').textContent = o.tr;
+    $('ref').textContent = o.ref;
+  }
+
+  function ayarlariYaz() {
+    var a = JSON.parse(A.ayarlar());
+    var v = { tur: a.tur || 'ayet', kaynak: a.kaynak || 'secme', siklik: a.siklik || '60', tema: a.tema || 'koyu' };
+    Object.keys(v).forEach(function (k) {
+      var r = document.querySelector('input[name="' + k + '"][value="' + v[k] + '"]');
+      if (r) r.checked = true;
+    });
+    $('arapca').checked = a.arapca !== '0';
+    $('kilit').checked = a.kilit === '1';
+    $('kaynakSatir').hidden = v.tur === 'hadis';
+    siklikNot(v.siklik);
+  }
+
+  function siklikNot(s) {
+    var n = {
+      gun: 'Her gece 00:00\'da yeni bir ayet gelir.',
+      acilis: 'Ekranı her açtığında yeni bir ayet gelir. Bunun için Android, bildirim çubuğunda küçük bir bildirim tutmayı şart koşuyor (o bildirimde de ayet yazar).',
+      elle: 'Ayet sen widget\'taki ⟳ işaretine basana kadar değişmez.'
+    }[s];
+    $('siklikNot').textContent = n || 'Telefon uykudayken pil harcamamak için değişim ekranı açtığında yapılır.';
+  }
+
+  function izinDurumu() {
+    var gerek = $('kilit').checked || document.querySelector('input[name="siklik"]:checked').value === 'acilis';
+    $('izinUyari').hidden = !gerek || A.bildirimIzniVar();
+  }
+
+  function widgetDurum() {
+    var n = A.widgetSayisi();
+    $('widgetDurum').innerHTML = n > 0 ? '✅ Ana ekranında <b>' + n + '</b> widget var.' : 'Henüz ana ekrana widget eklenmemiş.';
+  }
+
+  function kaynaklariYaz() {
+    var k = JSON.parse(A.kaynak());
+    var h = '';
+    [['kuran', 'Kur\'an meali'], ['hadis', 'Hadisler']].forEach(function (x) {
+      var o = k[x[0]]; if (!o) return;
+      h += '<div class="satir"><b>' + x[1] + '</b><p>' + esc(o.ceviri) + ' — sürüm ' + esc(o.surum) + '</p>' +
+        '<p>Kaynak: <a href="' + o.adres + '">' + esc(o.kaynak) + '</a></p>' +
+        '<p class="not">Metinler kaynaktaki gibi, hiç değiştirilmeden gösterilir.</p>' +
+        '<details><summary>Kaynak bilgisi</summary><pre>' + esc(o.bilgi) + '</pre></details></div>';
+    });
+    $('kaynaklar').innerHTML = h;
+  }
+
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  document.querySelectorAll('.secenek[data-ayar]').forEach(function (g) {
+    g.addEventListener('change', function (e) {
+      var k = g.getAttribute('data-ayar'), v = e.target.value;
+      if (k === 'siklik') siklikNot(v);
+      if (k === 'tur') $('kaynakSatir').hidden = v === 'hadis';
+      goster(JSON.parse(A.ayarla(k, v)));
+      if (k === 'siklik' && v === 'acilis' && !A.bildirimIzniVar()) A.bildirimIzniIste();
+      izinDurumu();
+    });
+  });
+  $('arapca').onchange = function () { goster(JSON.parse(A.ayarla('arapca', this.checked ? '1' : '0'))); };
+  $('kilit').onchange = function () {
+    goster(JSON.parse(A.ayarla('kilit', this.checked ? '1' : '0')));
+    if (this.checked && !A.bildirimIzniVar()) A.bildirimIzniIste();
+    izinDurumu();
+  };
+  $('btnIzin').onclick = function () { A.bildirimIzniIste(); };
+  $('btnYeni').onclick = function () { goster(JSON.parse(A.yeni())); };
+  $('btnPaylas').onclick = function () {
+    if (!simdi) return;
+    A.paylas((simdi.ar && $('arapca').checked ? simdi.ar + '\n\n' : '') + simdi.tr + '\n— ' + simdi.ref);
+  };
+  $('btnWidget').onclick = function () {
+    if (!A.widgetEkle()) $('elleEkle').hidden = false;
+  };
+
+  window.uyan = function () { widgetDurum(); izinDurumu(); var o = JSON.parse(A.simdiki()); goster(o); };
+
+  $('surum').textContent = 'v' + A.surum();
+  ayarlariYaz();
+  kaynaklariYaz();
+  window.uyan();
+})();
+</script>
+</body>
+</html>

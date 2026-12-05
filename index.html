@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kur'an Widget - Android uygulaması</title>
+  <meta name="description" content="Ana ekranda ve kilit ekranında ayet ve hadis gösteren ücretsiz, reklamsız Android widget'ı.">
+  <link rel="icon" href="ikonlar/ikon-192.png">
+  <meta name="theme-color" content="#0F3D2E">
+  <style>
+    :root { --yesil: #0F3D2E; --koyu: #0B2E22; --altin: #C9A227; --krem: #F6EFDC; --soluk: #9FB8AC; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--krem); background: var(--yesil); line-height: 1.5; }
+    main { max-width: 620px; margin: 0 auto; padding: 24px 16px 40px; }
+    header { text-align: center; }
+    header img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 24px #0008; }
+    h1 { margin: 12px 0 4px; color: var(--altin); font-size: 30px; }
+    header p { margin: 0; color: var(--soluk); }
+    .indir { display: block; margin: 22px auto 6px; max-width: 360px; text-align: center; padding: 16px; border-radius: 16px; background: linear-gradient(#E2BD4A, var(--altin)); color: #1F2A24; font-weight: 800; font-size: 19px; text-decoration: none; box-shadow: 0 4px 0 #7a6010; }
+    .kucuk { text-align: center; font-size: 13.5px; color: var(--soluk); }
+    .kutu { background: var(--koyu); border: 1px solid #C9A22744; border-radius: 16px; padding: 14px 16px; margin-top: 16px; }
+    .kutu h2 { margin: 0 0 6px; font-size: 18px; color: var(--altin); }
+    ol, ul { padding-left: 22px; margin: 6px 0; }
+    li { margin: 4px 0; }
+    a { color: var(--altin); }
+    .ornek { margin: 22px auto 0; max-width: 360px; background: #0F3D2EF2; border: 1px solid #C9A22766; border-radius: 22px; padding: 10px 16px 12px; box-shadow: 0 10px 30px #0007; }
+    .ornek .ust { display: flex; justify-content: space-between; color: #D9B43A; font-weight: 700; font-size: 13px; }
+    .ornek .ar { direction: rtl; text-align: center; font-size: 24px; margin: 6px 0; font-family: "Noto Naskh Arabic", "Amiri", serif; }
+    .ornek .tr { text-align: center; font-size: 16px; }
+    .ornek .alt { text-align: right; color: #D9B43ABB; font-size: 12px; margin-top: 4px; }
+    .uyari { border-color: #C9A227AA; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="ikonlar/ikon-512.png" alt="Kur'an Widget ikonu">
+    <h1>Kur'an Widget</h1>
+    <p>Telefonunun ana ekranında ayet ve hadis. Ücretsiz, reklamsız, abonelik yok.</p>
+  </header>
+
+  <div class="ornek" aria-label="Widget örneği">
+    <div class="ust"><span>Kur'an-ı Kerim</span><span>⟳</span></div>
+    <div class="ar">فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا</div>
+    <div class="tr">Elbette zorluğun yanında bir kolaylık vardır.</div>
+    <div class="alt">İnşirâh Sûresi, 5. âyet</div>
+  </div>
+
+  <a class="indir" href="kuran-widget.apk" download>⬇️ Android için indir (APK)</a>
+  <p class="kucuk" id="surum">Sürüm 1.0 · yaklaşık 900 KB · sadece Android</p>
+
+  <div class="kutu">
+    <h2>Ne yapar?</h2>
+    <ul>
+      <li>📖 Ana ekrana koyduğun kutuda <b>ayet</b>, <b>hadis</b> ya da ikisi karışık gösterir.</li>
+      <li>⏱️ Ne sıklıkla değişeceğini sen seçersin: 15 dakika, 30 dakika, 1 / 3 / 6 / 12 saat, her gün, ekranı her açışında ya da sadece ⟳'ye basınca.</li>
+      <li>🔒 İstersen <b>kilit ekranında</b> da sessiz bir bildirim olarak görünür.</li>
+      <li>✨ Seçme ayetler (öğüt, dua, müjde) ya da tüm Kur'an'dan rastgele. Arapçası açılıp kapatılabilir.</li>
+      <li>🎨 Koyu yeşil, açık krem ya da şeffaf görünüm; widget'ı istediğin boyuta büyütebilirsin.</li>
+      <li>📵 İnternet gerekmez, hiçbir veri toplamaz. Bütün metinler telefonun içinde.</li>
+    </ul>
+  </div>
+
+  <div class="kutu">
+    <h2>Nasıl kurulur?</h2>
+    <ol>
+      <li>Yukarıdaki düğmeye bas, dosya inince aç.</li>
+      <li>Telefon "bilinmeyen kaynaklardan yükleme" izni isterse <b>Ayarlar → Bu kaynaktan izin ver</b>'i aç, geri dön.</li>
+      <li><b>Yükle</b>'ye bas. Play Koruma uyarı verirse <b>Yine de yükle</b> de (uygulama Play Store'da olmadığı için çıkar).</li>
+      <li>Uygulamayı aç, <b>"Widget'ı ana ekrana ekle"</b> düğmesine bas. Ya da ana ekranda boş bir yere basılı tut → <b>Widget'lar</b> → <b>Kur'an Widget</b>.</li>
+      <li>Değişme sıklığını ve görünümü uygulamanın içinden ayarla.</li>
+    </ol>
+  </div>
+
+  <div class="kutu uyari">
+    <h2>Bilmen gerekenler</h2>
+    <ul>
+      <li>Android, başka uygulamaların kilit ekranına widget koymasına izin vermiyor. O yüzden kilit ekranında ayet <b>bildirim</b> olarak görünür.</li>
+      <li>Pil harcamasın diye telefon uykudayken ayet değişmez; ekranı açtığında vakti geçmişse hemen yenisi gelir.</li>
+      <li><b>iPhone:</b> Bu uygulama sadece Android içindir. iPhone'da widget yapmak için Apple'ın ücretli geliştirici hesabı ve Mac bilgisayar gerekiyor.</li>
+    </ul>
+  </div>
+
+  <div class="kutu">
+    <h2>Kaynaklar</h2>
+    <ul>
+      <li>Meal: <b>Türkçe Meal – Dr. Ali Özek ve arkadaşları</b> (sürüm 1.0.0), <a href="https://quranenc.com/tr/browse/turkish_shahin">QuranEnc.com</a></li>
+      <li>Hadisler: <b>Tercüme Edilmiş Nebevî Hadisler Ansiklopedisi</b> (Türkçe, sürüm 1.71.0), <a href="https://hadeethenc.com/tr">HadeethEnc.com</a></li>
+      <li>Metinler kaynaktaki gibi, hiç değiştirilmeden gösterilir.</li>
+    </ul>
+  </div>
+</main>
+<script>
+  fetch('surum.json', { cache: 'no-store' }).then(r => r.json()).then(s => {
+    document.getElementById('surum').textContent = `Sürüm ${s.surum} · yaklaşık 900 KB · sadece Android`;
+  }).catch(() => {});
+</script>
+</body>
+</html>
