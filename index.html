@@ -47,7 +47,8 @@
   </div>
 
   <a class="indir" href="kuran-widget.apk" download>⬇️ Android için indir (APK)</a>
-  <p class="kucuk" id="surum">Sürüm 1.0 · yaklaşık 900 KB · sadece Android</p>
+  <a class="indir" href="iphone.html" style="background:#ffffff1a;color:#F6EFDC;box-shadow:none;border:1px solid #C9A22766;font-size:17px;margin-top:10px">📱 iPhone'da kullan (ücretsiz Scriptable ile)</a>
+  <p class="kucuk" id="surum">Sürüm 1.0 · yaklaşık 900 KB · Android APK</p>
 
   <div class="kutu">
     <h2>Ne yapar?</h2>
@@ -77,7 +78,6 @@
     <ul>
       <li>Android, başka uygulamaların kilit ekranına widget koymasına izin vermiyor. O yüzden kilit ekranında ayet <b>bildirim</b> olarak görünür.</li>
       <li>Pil harcamasın diye telefon uykudayken ayet değişmez; ekranı açtığında vakti geçmişse hemen yenisi gelir.</li>
-      <li><b>iPhone:</b> Bu uygulama sadece Android içindir. iPhone'da widget yapmak için Apple'ın ücretli geliştirici hesabı ve Mac bilgisayar gerekiyor.</li>
     </ul>
   </div>
 
@@ -92,7 +92,7 @@
 </main>
 <script>
   fetch('surum.json', { cache: 'no-store' }).then(r => r.json()).then(s => {
-    document.getElementById('surum').textContent = `Sürüm ${s.surum} · yaklaşık 900 KB · sadece Android`;
+    document.getElementById('surum').textContent = `Sürüm ${s.surum} · yaklaşık 900 KB · Android APK`;
   }).catch(() => {});
 </script>
 </body>

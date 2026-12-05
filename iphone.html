@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kur'an Widget - iPhone kurulumu</title>
+  <meta name="description" content="iPhone ana ekranında ve kilit ekranında ayet ve hadis: ücretsiz Scriptable ile kurulum.">
+  <link rel="icon" href="ikonlar/ikon-192.png">
+  <meta name="theme-color" content="#0F3D2E">
+  <style>
+    :root { --yesil: #0F3D2E; --koyu: #0B2E22; --altin: #C9A227; --krem: #F6EFDC; --soluk: #9FB8AC; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--krem); background: var(--yesil); line-height: 1.5; }
+    main { max-width: 620px; margin: 0 auto; padding: 22px 16px 48px; }
+    header { text-align: center; }
+    header img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 8px 24px #0008; }
+    h1 { margin: 10px 0 2px; color: var(--altin); font-size: 26px; }
+    header p { margin: 0; color: var(--soluk); }
+    .kutu { background: var(--koyu); border: 1px solid #C9A22744; border-radius: 16px; padding: 14px 16px; margin-top: 16px; }
+    .kutu h2 { margin: 0 0 8px; font-size: 18px; color: var(--altin); display: flex; gap: 10px; align-items: center; }
+    .no { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--altin); color: #1F2A24; font-size: 15px; display: grid; place-items: center; }
+    ol, ul { padding-left: 22px; margin: 6px 0; }
+    li { margin: 5px 0; }
+    a { color: var(--altin); }
+    .dugme { display: block; width: 100%; text-align: center; padding: 14px; border-radius: 14px; border: 0; background: linear-gradient(#E2BD4A, var(--altin)); color: #1F2A24; font: inherit; font-weight: 800; font-size: 17px; text-decoration: none; box-shadow: 0 4px 0 #7a6010; cursor: pointer; margin-top: 10px; }
+    .ikincil { background: #ffffff1a; color: var(--krem); box-shadow: none; border: 1px solid #C9A22766; font-weight: 700; }
+    .secenek { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+    .secenek label { position: relative; }
+    .secenek input { position: absolute; opacity: 0; }
+    .secenek span { display: inline-block; padding: 7px 12px; border-radius: 20px; border: 1px solid #C9A22766; font-size: 14px; }
+    .secenek input:checked + span { background: var(--altin); color: #1F2A24; font-weight: 700; border-color: var(--altin); }
+    .etiket { font-weight: 600; font-size: 14.5px; }
+    .not { color: var(--soluk); font-size: 13.5px; }
+    .tamam { color: #8BE3A8; font-weight: 700; text-align: center; min-height: 1.4em; margin-top: 6px; }
+    textarea { width: 100%; height: 90px; margin-top: 10px; border-radius: 10px; border: 1px solid #C9A22766; background: #00000033; color: var(--soluk); font: 11px/1.3 ui-monospace, monospace; padding: 8px; }
+    b.k { background: #ffffff1f; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="ikonlar/ikon-512.png" alt="">
+    <h1>Kur'an Widget · iPhone</h1>
+    <p>Ana ekranda ve kilit ekranında ayet ve hadis. Ücretsiz, reklamsız.</p>
+  </header>
+
+  <div class="kutu">
+    <h2><span class="no">1</span> Scriptable'ı indir</h2>
+    <p class="not" style="margin:0">Scriptable, App Store'da ücretsiz bir uygulama. Kendi başına bir şey göstermez; Kur'an Widget'ı ana ekrana o koyar.</p>
+    <a class="dugme ikincil" href="https://apps.apple.com/app/scriptable/id1405459188">App Store'da Scriptable ↗</a>
+  </div>
+
+  <div class="kutu">
+    <h2><span class="no">2</span> Ayarlarını seç</h2>
+    <div class="etiket">Ne gösterilsin?</div>
+    <div class="secenek" data-ad="tur">
+      <label><input type="radio" name="tur" value="ayet" checked><span>Ayet</span></label>
+      <label><input type="radio" name="tur" value="hadis"><span>Hadis</span></label>
+      <label><input type="radio" name="tur" value="karisik"><span>Karışık</span></label>
+    </div>
+    <div class="etiket">Ayetler nereden?</div>
+    <div class="secenek" data-ad="kaynak">
+      <label><input type="radio" name="kaynak" value="secme" checked><span>Seçme ayetler</span></label>
+      <label><input type="radio" name="kaynak" value="tum"><span>Tüm Kur'an'dan</span></label>
+    </div>
+    <div class="etiket">Ne sıklıkla değişsin?</div>
+    <div class="secenek" data-ad="siklik">
+      <label><input type="radio" name="siklik" value="15"><span>15 dk</span></label>
+      <label><input type="radio" name="siklik" value="30"><span>30 dk</span></label>
+      <label><input type="radio" name="siklik" value="60" checked><span>1 saat</span></label>
+      <label><input type="radio" name="siklik" value="180"><span>3 saat</span></label>
+      <label><input type="radio" name="siklik" value="360"><span>6 saat</span></label>
+      <label><input type="radio" name="siklik" value="720"><span>12 saat</span></label>
+      <label><input type="radio" name="siklik" value="gun"><span>Her gün</span></label>
+    </div>
+    <div class="etiket">Arapçası</div>
+    <div class="secenek" data-ad="arapca">
+      <label><input type="radio" name="arapca" value="true" checked><span>Göster</span></label>
+      <label><input type="radio" name="arapca" value="false"><span>Gösterme</span></label>
+    </div>
+    <div class="etiket">Renk</div>
+    <div class="secenek" data-ad="tema">
+      <label><input type="radio" name="tema" value="koyu" checked><span>Koyu yeşil</span></label>
+      <label><input type="radio" name="tema" value="acik"><span>Açık krem</span></label>
+    </div>
+    <p class="not">iPhone widget'ları kendi zamanında yenilenir: "15 dk" seçince bazen 20-30 dakika sürebilir. "1 saat" ve "Her gün" sorunsuz çalışır.</p>
+  </div>
+
+  <div class="kutu">
+    <h2><span class="no">3</span> Kodu kopyala, Scriptable'a yapıştır</h2>
+    <button class="dugme" id="kopyala" disabled>Kod hazırlanıyor…</button>
+    <div class="tamam" id="tamam"></div>
+    <ol>
+      <li><b>Scriptable</b>'ı aç, sağ üstteki <b class="k">+</b>'ya bas.</li>
+      <li>Boş sayfaya parmağını basılı tut → <b>Yapıştır</b> (Paste).</li>
+      <li>En üstteki "Untitled Script" yazısına bas, adını <b>Kur'an Widget</b> yap.</li>
+      <li>Sağ alttaki <b class="k">▶</b> ile bir kez çalıştır: ayetler internetten bir kez indirilir (yaklaşık 3 MB), sonra telefonda kalır. Ayet ekranda görünürse tamam. Sol üstteki <b>Done</b> ile çık.</li>
+    </ol>
+    <details><summary class="not">Kopyalama çalışmazsa</summary>
+      <p class="not">Aşağıdaki kutuya bas, hepsini seç, kopyala.</p>
+      <textarea id="kod" readonly></textarea>
+    </details>
+  </div>
+
+  <div class="kutu">
+    <h2><span class="no">4</span> Ana ekrana ekle</h2>
+    <ol>
+      <li>Ana ekranda boş bir yere parmağını basılı tut, simgeler sallanmaya başlasın.</li>
+      <li>Sol üstteki <b class="k">+</b> (ya da <b>Düzenle → Widget Ekle</b>) → listeden <b>Scriptable</b>.</li>
+      <li>Boyut seç (orta boy önerilir) → <b>Widget Ekle</b>.</li>
+      <li>Eklenen boş kutuya bas (sallanırken) → <b>Script</b> satırından <b>Kur'an Widget</b>'ı seç. <b>When Interacting</b> satırını <b>Run Script</b> yap.</li>
+      <li>Boş yere dokunup bitir. Ayet ana ekranda!</li>
+    </ol>
+    <p class="not">Widget'a dokununca ayetin tamamı ve kaynakları açılır.</p>
+  </div>
+
+  <div class="kutu">
+    <h2><span class="no">★</span> Kilit ekranına da koy (isteğe bağlı)</h2>
+    <ol>
+      <li>Kilit ekranında parmağını basılı tut → <b>Özelleştir</b> → <b>Kilit Ekranı</b>.</li>
+      <li>Saatin altındaki kutuya bas → <b>Scriptable</b> → dikdörtgen olanı seç.</li>
+      <li>Eklenen kutuya bas → <b>Script</b>: <b>Kur'an Widget</b>.</li>
+    </ol>
+    <p class="not">Kilit ekranına sığsın diye orada kısa ayetler seçilir.</p>
+  </div>
+
+  <div class="kutu">
+    <h2>İpuçları</h2>
+    <ul>
+      <li>Ayarı değiştirmek istersen bu sayfada yeniden seç, kodu kopyala, Scriptable'daki eski kodun yerine yapıştır.</li>
+      <li>Birden çok widget koyup birine ayet, birine hadis göstermek istersen: widget'a basılı tut → <b>Widget'ı Düzenle</b> → <b>Parameter</b> kutusuna <b>hadis</b> (ya da <b>karisik</b>, <b>gun</b>, <b>30</b>, <b>arapcasiz</b>, <b>acik</b>) yaz.</li>
+      <li>Android telefon için: <a href="./">Android uygulamasını indir</a>.</li>
+    </ul>
+  </div>
+
+  <div class="kutu">
+    <h2>Kaynaklar</h2>
+    <ul>
+      <li>Meal: <b>Türkçe Meal – Dr. Ali Özek ve arkadaşları</b> (sürüm 1.0.0), <a href="https://quranenc.com/tr/browse/turkish_shahin">QuranEnc.com</a></li>
+      <li>Hadisler: <b>Tercüme Edilmiş Nebevî Hadisler Ansiklopedisi</b> (Türkçe, sürüm 1.71.0), <a href="https://hadeethenc.com/tr">HadeethEnc.com</a></li>
+      <li>Metinler kaynaktaki gibi, hiç değiştirilmeden gösterilir.</li>
+    </ul>
+  </div>
+</main>
+<script>
+  let ham = '';
+  const btn = document.getElementById('kopyala'), tamam = document.getElementById('tamam'), kutu = document.getElementById('kod');
+  function secim(ad) { return document.querySelector('input[name="' + ad + '"]:checked').value; }
+  function kod() {
+    const s = secim('siklik');
+    const ayar = 'const AYAR = {\n' +
+      '  tur: "' + secim('tur') + '",\n' +
+      '  kaynak: "' + secim('kaynak') + '",\n' +
+      '  siklik: ' + (s === 'gun' ? '"gun"' : s) + ',\n' +
+      '  arapca: ' + secim('arapca') + ',\n' +
+      '  tema: "' + secim('tema') + '",\n};';
+    return ham.replace(/const AYAR = \{[\s\S]*?\n\};/, ayar);
+  }
+  function tazele() { if (ham) { kutu.value = kod(); tamam.textContent = ''; } }
+  document.querySelectorAll('.secenek input').forEach(i => i.addEventListener('change', tazele));
+  fetch('iphone/kuran-widget.js', { cache: 'no-store' }).then(r => r.text()).then(t => {
+    ham = t; tazele(); btn.disabled = false; btn.textContent = '📋 Kodu kopyala';
+  }).catch(() => { btn.textContent = 'Kod yüklenemedi, sayfayı yenile'; });
+  btn.onclick = async () => {
+    const k = kod();
+    try { await navigator.clipboard.writeText(k); }
+    catch { kutu.value = k; kutu.closest('details').open = true; kutu.select(); document.execCommand('copy'); }
+    tamam.textContent = '✅ Kopyalandı! Şimdi Scriptable\'a yapıştır.';
+  };
+</script>
+</body>
+</html>
